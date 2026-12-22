@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Yuvraj Ka Dhaba (demo)</title>
+<meta name="claude:search" content="A demo website for a dhaba with a manga-panel interface. Visitors add real food videos or photos to dish panels, which loop, and try a demo table booking.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbf8f2;--ink:#0d0d12;--red:#e8233d;--yellow:#ffd23f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#14131a;--ink:#f6f2e9;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#14131a;--ink:#f6f2e9;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 1.05rem/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Dela Gothic One",sans-serif;font-weight:400;line-height:1.1;margin:0}
+header{position:relative;overflow:hidden;min-height:520px;display:grid;place-content:center;text-align:center;padding:2rem 1rem;color:#fff;background:#0d0d12;border-bottom:8px solid var(--red)}
+header::before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(#ffffff22 0 1deg,transparent 1deg 6deg);animation:turn 60s linear infinite}
+header>*{position:relative}
+h1{font-size:clamp(2.6rem,13vw,7rem);transform:rotate(-5deg);text-shadow:7px 7px 0 var(--red)}
+h2{font-size:2rem;background:var(--ink);color:var(--paper);display:inline-block;padding:.4rem 1rem;transform:rotate(-2deg);margin-bottom:1.5rem}
+.btn,button{font:700 1.05rem "Zen Kaku Gothic New",sans-serif;background:var(--yellow);color:#0d0d12;border:3px solid #0d0d12;box-shadow:6px 6px 0 var(--red);padding:.8rem 1.6rem;text-decoration:none;cursor:pointer;display:inline-block}
+section{max-width:960px;margin:auto;padding:3rem 1.2rem}
+.grid{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+article{border:4px solid var(--ink);box-shadow:9px 9px 0 var(--ink)}
+.media{display:grid;place-items:center;aspect-ratio:4/5;position:relative;cursor:pointer;background:radial-gradient(#8886 1.5px,transparent 2px) 0 0/10px 10px;border-bottom:4px solid var(--ink);text-align:center;overflow:hidden}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media input{position:absolute;width:1px;height:1px;opacity:0}.media:focus-within{outline:4px solid var(--red)}
+article div{padding:.8rem 1rem;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+article h3{font-size:1.15rem}.price{background:var(--red);color:#fff;padding:.1rem .6rem;font-weight:700}
+form{display:grid;gap:1rem;max-width:380px}
+input,select{font:inherit;width:100%;padding:.8rem;border:3px solid var(--ink);background:var(--paper);color:var(--ink)}
+footer{background:#0d0d12;color:#fff;text-align:center;padding:2rem 1rem}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){header::before{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Yuvraj<br>Ka Dhaba</h1>
+<p>Real dhaba food. Served like your favourite anime episode.</p>
+<p><a class="btn" href="#menu">See the menu</a></p>
+</header>
+<section id="menu"><h2>Episode 1: The menu</h2><div class="grid" id="grid"></div></section>
+<section><h2>Next episode: your table</h2><form id="f"><input name="n" placeholder="Your name" aria-label="Your name" required><input type="date" aria-label="Date" required><select aria-label="Guests"><option>2 guests</option><option>4 guests</option><option>6 guests</option></select><button>Book table</button><p id="msg" role="status"></p></form></section>
+<footer>Open daily, 12 PM to 11 PM<br>Demo website. Name, menu and prices are examples.</footer>
+<script>
+const g=document.getElementById("grid");
+[["Dal Tadka",180],["Paneer Butter Masala",260],["Butter Naan",60],["Sweet Lassi",90]].forEach(([n,p])=>{
+const a=document.createElement("article");
+a.innerHTML=`<label class="media"><span>Tap to add the real<br>${n} video or photo</span><input type="file" accept="video/*,image/*" aria-label="Add ${n} video or photo"></label><div><h3>${n}</h3><span class="price">₹${p}</span></div>`;
+const i=a.querySelector("input"),s=a.querySelector("span");
+i.onchange=()=>{const file=i.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{const v=file.type.startsWith("video");const m=document.createElement(v?"video":"img");if(v){m.muted=m.loop=m.autoplay=m.playsInline=true}else m.alt=n;m.src=r.result;a.querySelector(".media").querySelectorAll("img,video").forEach(x=>x.remove());a.querySelector(".media").append(m)};r.onerror=()=>s.textContent="This file could not be read. Try another one.";r.readAsDataURL(file)};
+g.append(a)});
+document.getElementById("f").onsubmit=e=>{e.preventDefault();document.getElementById("msg").textContent=`Thank you, ${e.target.n.value}. This is a demo, so no booking was sent.`};
+</script>
+</body>
+</html>
